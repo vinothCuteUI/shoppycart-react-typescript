@@ -1,0 +1,15 @@
+.product-container{
+    display: flex;
+    padding: 1rem 0;
+}
+.product-filter{
+    width: 230px;
+}
+.product-content{
+    padding: 1rem;
+}
+.product-content h3{
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
