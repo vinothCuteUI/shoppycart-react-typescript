@@ -1,6 +1,13 @@
 export type User = {
     id: string;
-    mobile: number;
-    email: string;
     name: string
+    email: string;
+    role: string;
+    refreshToken?: string;
+}
+
+export type LogUser = {
+    name?:string;
+    email: string;
+    password: string;
 }

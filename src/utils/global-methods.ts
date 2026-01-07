@@ -1,0 +1,1 @@
+export const apiOrigin = import.meta.env.VITE_BASE_ORIGIN as string

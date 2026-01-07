@@ -1,15 +1,22 @@
-import React, { forwardRef, type ComponentPropsWithoutRef } from 'react'
+import React, { forwardRef, type ChangeEvent, type ComponentPropsWithoutRef } from 'react'
 
 type CheckboxProps = ComponentPropsWithoutRef<'input'> & {
     id: string;
     label: string;
+    onCheckbox?: (value: string) => void;
 }
 
-const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({id, label, ...props}: CheckboxProps, ref) => {
+const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({id, label, onCheckbox, ...props}: CheckboxProps, ref) => {
+
+    const onChangeHandle = (event: ChangeEvent<HTMLInputElement>) => {
+        const node = event.target;
+        onCheckbox?.(node.value)
+    }
+
     return (
         <label htmlFor={id} className='relative pl-[25px] cursor-pointer select-none inline-block'>
             <span className="align-middle text-[13px] text-(--text-clr-2) capitalize">{label}</span>
-            <input className='absolute top-0 left-0 opacity-0 invisible peer' id={id} type="checkbox" {...props} ref={ref} value={label} />
+            <input className='absolute top-0 left-0 opacity-0 invisible peer' id={id} type="checkbox" onChange={onChangeHandle} {...props} ref={ref} value={label} />
             <span aria-hidden className='
                   
                 absolute left-0 top-[7px]

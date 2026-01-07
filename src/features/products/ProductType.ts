@@ -1,22 +1,33 @@
+export type ProductSize = {
+    _id:string;
+    size: string;
+    inStock: number;
+}
+
 export type Product = {
     _id: string;
     name: string;
-    brand: string;
+    brand?: {
+        _id: string;
+        name: string
+    };
+    category?: {
+        _id: string;
+        name: string
+    };
     price: number;
-    finalPrice: number;
-    discount: number;
+    finalPrice?: number;
+    discount?: number;
     images: string[];
-    rating: number;
-    totalReviews: number;
+    stock?: ProductSize[];
+    // totalReviews: number;
 }
 
-export type ProductSize = {
-    size: string;
-    available: number;
-}
+
 
 export type ProductItemDetail = Product & {
-    availableSizes: ProductSize[]
+    description: string;
+    stock: ProductSize[]
 }
 
 export type ProductItems = {

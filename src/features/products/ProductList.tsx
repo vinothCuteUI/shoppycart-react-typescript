@@ -8,7 +8,7 @@ type ProductProps = {
 
 const ProductList = ({products}: ProductProps) => {
   return (
-    <div className='grid grid-cols-4 gap-4 p-4 pt-0'>
+    <div className={`flex flex-wrap ${products.length > 3 ? 'justify-between ': 'justify-start'} gap-10 px-5`}>
         {
             products.length > 0 ? 
             (
@@ -21,7 +21,7 @@ const ProductList = ({products}: ProductProps) => {
                 })
             )
             :
-            <p>No peoducts</p>
+            <p>No products</p>
 
         }
     </div>

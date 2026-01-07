@@ -1,65 +1,53 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import Filters from '../../features/filters/Filters'
-import type { Categories } from '../../features/filters/FilterType'
-import type { Product } from '../../features/products/ProductType'
-import productImg1 from "../../assets/images/product-images/607b7906-5096-4abe-b552.webp"
-import productImg2 from "../../assets/images/product-images/198179118f934fd899ddbbec143ae7a5.webp"
 import ProductList from '../../features/products/ProductList'
+import { useAppDispatch, useAppSelector } from '../../app/rootReducer'
+import { getCategories } from '../../app/category/categoryApi'
+import { getBrands } from '../../app/brand/brandApi'
+import { getProducts } from '../../app/product/productApi'
+// import { useSearchParams } from 'react-router'
+import { useUrlFilter } from '../../hooks/useUrlFilter'
+import BreadCrumb from '../../components/ui/BreadCrumb'
 
-const DUMMY_CATEGORIES: Categories[] = [
-    {
-        id: "nasdd4f6gd4fh6d4",
-        name: 'jeans'
-    }
-]
-
-const DUMMY_PRODUCTS: Product[] = [
-    {
-        _id: "as4f65s4gsca54654sfgg",
-        name: 'Pure Cotton Co-ord Set',
-        brand: 'levis',
-        price: 3699,
-        finalPrice: 1886,
-        discount: 49,
-        images: [productImg1],
-        rating: 4.5,
-        totalReviews: 50,
-    },
-    {
-        _id: "5ffd4fg65sd4fsd7h89fhd1514",
-        name: 'Printed Pure Cotton T-shirt',
-        brand: 'levis',
-        price: 1099,
-        finalPrice: 604,
-        discount: 45,
-        images: [productImg2],
-        rating: 4.3,
-        totalReviews: 42,
-    }
-]
 
 const Products = () => {
-
-    const [products, setProducts] = useState<Product[]>([])
+    const dispatch = useAppDispatch();
+    const {categories} = useAppSelector(state => state.category)
+    const {brands} = useAppSelector(state => state.brand)
+    const {products} = useAppSelector(state => state.product)
+    const {searchParams} = useUrlFilter();
+    const getCurrentUrlParams = useMemo(()=> Object.fromEntries(searchParams.entries()), [searchParams]);
 
     useEffect(() => {
-        setTimeout(() => {
-            setProducts(DUMMY_PRODUCTS)
-        }, 1000)
-    }, [])
+        dispatch(getCategories())
+        dispatch(getBrands())
+        if(Object.keys(getCurrentUrlParams).length > 0){
+            dispatch(getProducts({...getCurrentUrlParams}))
+        }else{
+            dispatch(getProducts({page: 1, limit: 10}))
+        }
+    }, [dispatch, getCurrentUrlParams])
+
+
 
     return (
-        <div className='flex flex-wrap'>
-            <div className='w-[220px]'>
-                <Filters categories={DUMMY_CATEGORIES} />
+        <>
+            <div className='page-header flex p-4'>
+                <BreadCrumb />
             </div>
-            <div className='grow'>
-                <div className='p-4'>
-                    <h3 className='font-medium uppercase'>My Store</h3>
+            <div className='flex'>
+                <div className='w-[220px] shrink-0'>
+                    <Filters categories={categories} brands={brands} />
                 </div>
-                <ProductList products={products} />
+                <div className='grow'>
+                    <div className='p-4'>
+                        <h3 className='font-medium uppercase'>My Store</h3>
+                    </div>
+                    <ProductList products={products} />
+                </div>
             </div>
-        </div>
+        </>
+        
     )
 }
 

@@ -1,10 +1,11 @@
 
-
-export type Categories = {
-    id: string;
-    name: string
+export type FilterItem = {
+    _id: string;
+    name: string;
+    slug: string
 }
 
-export type CategoriesItem = {
-    categories: Categories[]
+export type FilterList = {
+    items: FilterItem[];
+    name:string
 }

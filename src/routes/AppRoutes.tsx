@@ -7,7 +7,7 @@ import HomePage from '../pages/homepage/HomePage'
 import Products from '../pages/products/Products'
 import ProductDetails from '../pages/products/ProductDetails'
 import Checkout from '../pages/checkout/Checkout'
-import ProtectedRoute from './ProtectedRoute'
+// import ProtectedRoute from './ProtectedRoute'
 
 const AppRoutes = () => {
     return (
@@ -20,14 +20,10 @@ const AppRoutes = () => {
                 <Route path='/' element={<MainLayout />}>
                     <Route index path='' element={<HomePage />}  />
                     <Route path='products' element={<Products />}  />
-                    <Route path='product-details/:id' element={<ProductDetails />}  />
+                    <Route path='products/:productid' element={<ProductDetails />}  />
                     <Route 
                         path='checkout' 
-                        element={
-                            <ProtectedRoute>
-                                <Checkout />
-                            </ProtectedRoute>
-                        } 
+                        element={<Checkout />} 
                     />
                 </Route>
             </Routes>

@@ -5,7 +5,7 @@ const HomePage = () => {
     return (
         <div className=''>
             <h3>Home page</h3>
-            <Link to={'/products'}>Products</Link>
+            <Link to={'/products?page=1&limit=10'}>Products</Link>
         </div>
     )
 }

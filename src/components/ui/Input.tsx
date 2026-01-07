@@ -7,7 +7,7 @@ type InputProps = {
 
 const Input = forwardRef<HTMLInputElement, InputProps>(({id, label, ...props}: InputProps, ref) => {
     return (
-        <div className='form-group'>
+        <div className='form-group mb-2'>
             <label htmlFor={id} className='form-label'>{label}</label>
             <input id={id} className='form-control' {...props} ref={ref} />
         </div>

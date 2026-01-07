@@ -1,49 +1,43 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import type {  } from '../../features/products/ProductType'
 import ProductDetailCard from '../../features/products/ProductDetailCard'
-import productImg1 from "../../assets/images/product-images/larg-img-1-1.jpg"
-import productImg2 from "../../assets/images/product-images/larg-img-1-2.jpg"
-import productImg3 from "../../assets/images/product-images/larg-img-1-3.jpg"
+import { useAppDispatch, useAppSelector } from '../../app/rootReducer'
+import { getProductDetails } from '../../app/product/productApi'
+import { useParams } from 'react-router'
+import BreadCrumb from '../../components/ui/BreadCrumb'
 
-const DUMMY_PRODUCT = {
-    _id: "as4f65s4gsca54654sfgg",
-    name: 'Pure Cotton Co-ord Set',
-    brand: 'levis',
-    price: 3699,
-    finalPrice: 1886,
-    discount: 49,
-    images: [productImg1, productImg2, productImg3],
-    rating: 4.5,
-    totalReviews: 50,
-    availableSizes: [
-        {
-            size: "s",
-            available: 2
-        },
-        {
-            size: "m",
-            available: 2
-        },
-        {
-            size: "l",
-            available: 2
-        },
-        {
-            size: "xl",
-            available: 2
-        },
-        {
-            size: "xxl",
-            available: 2
-        }
-    ]
-}
+
 
 const ProductDetails = () => {
+    const dispatch = useAppDispatch()
+    const {productDetail , loading, error} = useAppSelector(state => state.product);
+    const {productid} = useParams();
+
+    useEffect(() => {
+        if (!productid) return;       
+        dispatch(getProductDetails(productid));
+    }, [productid, dispatch]);
 
     return (
         <div>   
-            <ProductDetailCard {...DUMMY_PRODUCT} />
+            <div className='page-header flex p-4'>
+                <BreadCrumb />
+            </div>
+            {
+                loading ? (
+                    <p>Loading...</p>
+                )
+                :
+                (
+                    error ? (
+                        <p>Error {error}</p>
+                    ) :
+                    (
+                       (productDetail && <ProductDetailCard data={productDetail} />)
+                    )
+                )
+            }
+            
         </div>
     )
 }
